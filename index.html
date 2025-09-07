@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SpoonPDF - Free Online PDF Tools. Merge, split, compress, convert, edit, and manage PDF files directly in your browser.">
+  <meta name="keywords" content="PDF tools, merge PDF, split PDF, compress PDF, convert PDF, edit PDF, sign PDF, watermark PDF, online pdf, free pdf tools">
+  <meta name="google-site-verification" content="<!-- paste Search Console verification here -->">
+  <title>SpoonPDF - Free Online PDF Tools</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e5322d'/><text x='32' y='40' font-size='28' text-anchor='middle' fill='white' font-family='Segoe UI, Arial'>🥄</text></svg>">
+  <!-- External Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.0/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <link rel="stylesheet" href="./style.css">
+  <!-- Google Analytics (placeholder)
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXX');
+  </script> -->
+</head>
+<body>
+  <header id="top">
+    <nav class="container nav">
+      <a class="logo" href="#top" aria-label="SpoonPDF home">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#e5322d"></circle>
+          <text x="32" y="40" font-size="28" text-anchor="middle" fill="white">🥄</text>
+        </svg>
+        <span>SpoonPDF</span>
+      </a>
+      <button id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#tools">All Tools</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div id="mobileMenu" class="mobile-menu" hidden>
+      <a href="#home">Home</a>
+      <a href="#tools">All Tools</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+  </header>
+
+  <section class="hero reveal" id="home">
+    <div class="container">
+      <h1>Every tool you need to work with PDFs in one place.</h1>
+      <p>Free, secure, and easy-to-use tools to manage your PDFs. Process files directly in your browser — no uploads.</p>
+    </div>
+  </section>
+
+  <div class="ad-banner container">Advertisement (728×90)</div>
+
+  <main>
+    <section id="tools" class="container">
+      <h2 class="sr-only">PDF Tools</h2>
+      <div id="toolsGrid" class="tools-grid reveal"></div>
+    </section>
+
+    <article id="about" class="container reveal">
+      <h2>About SpoonPDF</h2>
+      <p>SpoonPDF provides a full set of 27 PDF tools designed to help you merge, split, compress, convert, edit, sign, and secure your PDF documents without installing any software. All processing is done directly in your browser, ensuring privacy and speed.</p>
+      <h3>Why Choose SpoonPDF?</h3>
+      <ul>
+        <li>Completely free and accessible online</li>
+        <li>Fast and secure – files are processed locally in your browser</li>
+        <li>Works on any device: desktop, tablet, or mobile</li>
+      </ul>
+      <h3>Popular tools</h3>
+      <ul>
+        <li>Merge, Split, Compress, Rotate</li>
+        <li>JPG ↔ PDF, PDF → PPTX, HTML → PDF</li>
+        <li>Edit, Sign, Watermark</li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="modal" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-body">
+      <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+      <div class="modal-main">
+        <h2 id="modalTitle">Tool</h2>
+
+        <div id="upload" class="dropzone" tabindex="0">
+          <p><strong>Drag & drop</strong> files here or <button id="filePickerBtn" class="linklike" type="button">browse</button></p>
+          <input id="fileInput" type="file" hidden>
+        </div>
+
+        <ul id="fileList" class="file-list"></ul>
+
+        <div id="toolOptions" class="tool-options"></div>
+
+        <div class="actions">
+          <button id="processBtn" class="btn" disabled>Process</button>
+          <div id="loader" class="loader" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="loaderText">Processing…</span>
+          </div>
+        </div>
+
+        <div id="outputArea" class="output"></div>
+      </div>
+
+      <aside class="sidebar-ad">
+        <div class="ad-rect">Advertisement (200×400)</div>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>About SpoonPDF</h4>
+        <p>Process files directly in your browser without uploading anything.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="#tools">All Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p id="contact">Email: contact@spoonpdf.com</p>
+      </div>
+    </div>
+    <p class="copyright">© 2024 SpoonPDF. All Rights Reserved.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
